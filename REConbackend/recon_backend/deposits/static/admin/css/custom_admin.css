@@ -186,7 +186,7 @@ div.breadcrumbs {
   font-weight: 600 !important;
 }
 
-/* Add / Change Forms (Users, Groups, Deposits, System Settings) */
+/* (Users, Groups, Deposits, System Settings) */
 fieldset.module,
 .inline-group .tabular,
 .inline-group .stacked {

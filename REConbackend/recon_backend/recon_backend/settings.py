@@ -24,12 +24,15 @@ SECRET_KEY = os.environ.get(
 # Defaults to True locally; set DJANGO_DEBUG=False in production
 DEBUG = os.environ.get('DJANGO_DEBUG', 'True').lower() == 'true'
 
-# Comma-separated list in production, e.g. "yourdomain.com,api.yourdomain.com"
-ALLOWED_HOSTS = [
-    host.strip()
-    for host in os.environ.get('DJANGO_ALLOWED_HOSTS', '127.0.0.1,localhost').split(',')
-    if host.strip()
-]
+# Allow all hosts in local dev (DEBUG=True); comma-separated list in production
+if DEBUG:
+    ALLOWED_HOSTS = ['*']
+else:
+    ALLOWED_HOSTS = [
+        host.strip()
+        for host in os.environ.get('DJANGO_ALLOWED_HOSTS', '').split(',')
+        if host.strip()
+    ]
 
 
 # ==============================================================================

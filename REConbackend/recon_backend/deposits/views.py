@@ -71,13 +71,15 @@ def connect_wifi_view(request):
 class DepositListView(generics.ListCreateAPIView):
     queryset = Deposit.objects.all().order_by('-created_at')
     serializer_class = DepositSerializer
-    permission_classes = [IsAuthenticated]
+    # AllowAny for local IoT/hardware testing; switch back to IsAuthenticated/token auth before production
+    permission_classes = [AllowAny]
 
 
 class BinListView(generics.ListCreateAPIView):
     queryset = Bin.objects.all()
     serializer_class = BinSerializer
-    permission_classes = [IsAuthenticated]
+    # AllowAny for local IoT/hardware testing; switch back to IsAuthenticated/token auth before production
+    permission_classes = [AllowAny]
 
 
 class SystemSettingListView(generics.ListAPIView):
